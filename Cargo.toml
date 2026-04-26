@@ -61,8 +61,8 @@ iced_core.workspace = true
 iced_widget.workspace = true
 
 [workspace.dependencies]
-iced_core = "0.14" # Iced core has the text widget, which is the only one we need.
-iced_widget = "0.14" # TODO remove 
+iced_core = { git = "https://github.com/wilsonglasser/iced", branch = "text-selection" }
+iced_widget = { git = "https://github.com/wilsonglasser/iced", branch = "text-selection" }
 proc-macro2 = "1"
 quote = "1"
 syn = "2"
