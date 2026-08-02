@@ -235,7 +235,7 @@ fn body(input: TokenStream, shaping: &str) -> TokenStream {
           /// ```
           pub mod advanced_text {
               use iced_widget::core::Font;
-              use iced_core::text::{Shaping};
+              use iced_core::text::{self, Shaping};
               use crate::#font_name;
 
               #advanced_functions
