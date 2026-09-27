@@ -191,7 +191,7 @@ fn body(input: TokenStream, shaping: &str) -> TokenStream {
             functions.extend(quote! {
                 #[doc = #doc]
                 #[must_use]
-                pub fn #fn_name<'a, Theme: Catalog + 'a, Renderer: text::Renderer<Font = Font>>() -> Text<'a, Theme, Renderer> {
+                pub fn #fn_name<'a, Theme: Catalog + 'a>() -> Text<'a, Theme> {
                     use iced_widget::text;
                     text(#c).font(#font_name).shaping(#shaping)
                 }
@@ -251,8 +251,6 @@ fn body(input: TokenStream, shaping: &str) -> TokenStream {
     TokenStream::from(quote! {
         #[doc = #doc]
         pub mod #module_name {
-            use iced_widget::core::text;
-            use iced_widget::core::Font;
             use iced_widget::text::Text;
             use iced_widget::text::Catalog;
             use crate::#font_name;
